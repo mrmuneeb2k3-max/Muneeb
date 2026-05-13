@@ -1,0 +1,110 @@
+AWT:
+1:
+import java.awt.*;
+import java.awt.event.*;
+
+public class TextDisplayDemo extends Frame implements ActionListener {
+
+    Label lbl;
+    TextField txt;
+    Button btn;
+
+    public TextDisplayDemo() {
+
+        lbl = new Label("Enter Name:");
+        txt = new TextField(20);
+        btn = new Button("Show");
+
+        setLayout(new FlowLayout());
+
+        add(lbl);
+        add(txt);
+        add(btn);
+
+        btn.addActionListener(this);
+
+        setTitle("AWT Text Display");
+        setSize(300, 150);
+        setVisible(true);
+
+        // Close window
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+    }
+
+    // Button click event
+    public void actionPerformed(ActionEvent e) {
+        String data = txt.getText();
+        lbl.setText("You entered: " + data);
+    }
+
+    public static void main(String[] args) {
+        new TextDisplayDemo();
+    }
+}
+
+
+2:
+import java.awt.*;
+import java.awt.event.*;
+
+public class Converter extends Frame implements ActionListener {
+
+    Label l1, l2;
+    TextField t1, t2;
+    Button b;
+
+    public Converter() {
+
+        // Labels
+        l1 = new Label("Miles:");
+        l2 = new Label("Kilometers:");
+
+        // TextFields
+        t1 = new TextField(15);
+        t2 = new TextField(15);
+        t2.setEditable(false);   // output only
+
+        // Button
+        b = new Button("Convert");
+
+        // Layout
+        setLayout(new GridLayout(3, 2, 10, 10));
+
+        add(l1);
+        add(t1);
+        add(l2);
+        add(t2);
+        add(new Label()); // empty space
+        add(b);
+
+        // Button event
+        b.addActionListener(this);
+
+        // Frame settings
+        setTitle("Converter");
+        setSize(350, 200);
+        setVisible(true);
+
+        // Close window
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+    }
+
+    // Button click logic
+    public void actionPerformed(ActionEvent e) {
+        double miles = Double.parseDouble(t1.getText());
+        double km = miles * 1.609;
+        t2.setText(String.valueOf(km));
+    }
+
+    public static void main(String[] args) {
+        new Converter();
+    }
+}
